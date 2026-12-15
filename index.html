@@ -1,12 +1,13 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tracklo Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Reset and compact mobile-first base styling */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -14,83 +15,88 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f4f6fa;
-      color: #111827;
-      font-size: 14px;
-      line-height: 1.4;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F4F6FA;
+      color: #0F172A;
+      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 1. Top Header */
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 12px 16px;
+    /* Compact Clean Top Header */
+    .top-header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 13px 16px;
       text-align: center;
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    /* 2. Main Wrapper */
-    main {
-      max-width: 420px;
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+
+    /* Main Compact Container */
+    .container {
+      max-width: 440px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
+      padding: 16px 14px 28px;
     }
 
-    /* 3. Video Section */
-    .video-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: #475569;
+    /* Video Section */
+    .section-label {
       text-align: center;
-      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: #334155;
+      margin-bottom: 10px;
     }
 
-    .video-box {
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000000;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
-      margin-bottom: 14px;
-    }
-
-    .video-box video {
-      width: 100%;
-      display: block;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      background: #000000;
-    }
-
-    /* 4. Offer Card */
-    .card {
-      background: #ffffff;
+    .video-wrapper {
+      background-color: #000000;
       border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      margin-bottom: 12px;
-      border: none;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      margin-bottom: 16px;
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Offer / Redeem Card */
+    .offer-card {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
     }
 
     .card-top {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 14px;
+      margin-bottom: 15px;
     }
 
     .app-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 12px;
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
       object-fit: cover;
       flex-shrink: 0;
-      background: #0f172a;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
     }
 
     .app-info {
@@ -102,105 +108,104 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
     }
 
     .badge-hot {
-      background: #ef4444;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
+      background-color: #FEE2E2;
+      color: #DC2626;
     }
 
     .badge-verified {
-      background: #6366f1;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
+      background-color: #E0E7FF;
+      color: #4338CA;
     }
 
     .app-title {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 800;
-      color: #0f172a;
+      color: #0F172A;
       line-height: 1.25;
+      margin-bottom: 2px;
     }
 
     .app-subtitle {
       font-size: 11.5px;
-      color: #64748b;
-      margin-top: 2px;
-      line-height: 1.3;
+      font-weight: 500;
+      color: #64748B;
+      margin-bottom: 5px;
     }
 
     .rating-row {
-      margin-top: 4px;
-      font-size: 11.5px;
-      color: #64748b;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #475569;
+      font-weight: 600;
     }
 
     .stars {
-      color: #f59e0b;
+      color: #F59E0B;
       letter-spacing: 1px;
-      font-size: 12px;
-      line-height: 1;
+      font-size: 13px;
     }
 
-    /* Primary Green Pill Button */
-    .btn-install {
+    /* Primary Green CTA Button */
+    .btn-primary {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       width: 100%;
-      height: 42px;
-      background: #10b981;
-      color: #ffffff;
-      font-size: 14px;
+      height: 46px;
+      background-color: #10B981;
+      color: #FFFFFF;
+      font-size: 15px;
       font-weight: 700;
-      border-radius: 999px;
       text-decoration: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
-    .btn-install:hover {
-      background: #059669;
+    .btn-primary:hover {
+      background-color: #059669;
     }
 
-    .btn-install:active {
+    .btn-primary:active {
       transform: scale(0.99);
     }
 
-    /* 5. Bottom Direct Redeem Code Button (Royal Blue-to-Indigo Gradient) */
+    /* Secondary Gradient Bottom Button */
     .btn-redeem {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       width: 100%;
-      height: 42px;
-      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-      color: #ffffff;
-      border: none;
-      font-size: 14px;
+      height: 45px;
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      color: #FFFFFF;
+      font-size: 14.5px;
       font-weight: 700;
-      border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
       text-decoration: none;
-      transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      border-radius: 12px;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.28);
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
 
     .btn-redeem:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+      opacity: 0.94;
     }
 
     .btn-redeem:active {
@@ -210,62 +215,58 @@
 </head>
 <body>
 
-  <!-- 1. Top Header -->
-  <header>Tracklo Team</header>
+  <header class="top-header">
+    <div class="brand-title">Tracklo Team</div>
+  </header>
 
-  <!-- 2. Main Wrapper -->
-  <main>
+  <main class="container">
+    <div class="section-label">WATCH FULL VIDEO</div>
 
-    <!-- 3. Video Section -->
-    <div class="video-label">WATCH FULL VIDEO</div>
-    <div class="video-box">
-      <video id="promoVideo" controls playsinline preload="metadata">
-        <source id="promoVideoSource" src="https://files.catbox.moe/j00fs2.mp4" type="video/mp4" />
+    <div class="video-wrapper">
+      <video id="offerVideo" controls playsinline preload="metadata">
+        <source id="videoSource" src="https://files.catbox.moe/j00fs2.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
     </div>
 
-    <!-- 4. Offer Card -->
-    <div class="card">
+    <div class="offer-card">
       <div class="card-top">
         <img
           id="appIcon"
           class="app-icon"
-          src="<a href="https://ibb.co/4wCHBbQ9"><img src="https://i.ibb.co/Y4Jxv5rY/1792915905070.png"
-          alt="Proxy Server"
-          onerror="this.onerror=null;this.src='https://placehold.co/120x120/0f172a/ffffff?text=APP';"
+          src="https://i.ibb.co/Y4Jxv5rY/1792915905070.png"
+          alt="Redeem Code"
         />
         <div class="app-info">
           <div class="badges">
-            <span class="badge-hot">HOT</span>
-            <span class="badge-verified">VERIFIED</span>
+            <span class="badge badge-hot">HOT</span>
+            <span class="badge badge-verified">VERIFIED</span>
           </div>
-          <div id="appTitle" class="app-title">PROXY SERVER</div>
-          <div id="appSubtitle" class="app-subtitle">PROXY SERVER UNLIMITED ACCESS</div>
+          <div id="appTitle" class="app-title">REDEEM CODE</div>
+          <div id="appSubtitle" class="app-subtitle">UNLIMITED ACCESS • FAST &amp; SECURE</div>
           <div class="rating-row">
-            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span>3,297+ downloads</span>
+            <span class="stars">★★★★★</span>
+            <span>4.9 • Verified</span>
           </div>
         </div>
       </div>
 
       <a
         id="installBtn"
-        class="btn-install"
+        class="btn-primary"
         href="https://h.moneytone.top/external?sourceId=a36d46fd-d5fd-42da-a1e7-bd879d6124a3"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12"></path>
-          <path d="m7 10 5 5 5-5"></path>
-          <path d="M5 21h14"></path>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
-        <span id="installBtnText">Download Proxy</span>
+        <span id="installBtnText">Claim Redeem Code</span>
       </a>
     </div>
 
-    <!-- 5. Bottom Button (Direct Redeem Code) -->
     <a
       id="redeemBtn"
       class="btn-redeem"
@@ -273,63 +274,35 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      Direct Redeem Code
+      <span id="redeemBtnText">Direct Redeem Code</span>
     </a>
-
   </main>
 
-  <!-- 6. Optional Query Parameter Override Script -->
   <script>
     (function () {
-      try {
-        var params = new URLSearchParams(window.location.search);
+      const params = new URLSearchParams(window.location.search);
 
-        var video = params.get('video');
-        var icon = params.get('icon');
-        var title = params.get('title');
-        var subtitle = params.get('subtitle');
-        var install = params.get('install');
-        var btn = params.get('btn');
-        var redeem = params.get('redeem');
+      const videoUrl = params.get('video');
+      const iconUrl = params.get('icon');
+      const title = params.get('title');
+      const subtitle = params.get('subtitle');
+      const installUrl = params.get('install');
+      const btnText = params.get('btn');
+      const redeemUrl = params.get('redeem');
 
-        if (video) {
-          var videoEl = document.getElementById('promoVideo');
-          var sourceEl = document.getElementById('promoVideoSource');
-          if (sourceEl) sourceEl.src = video;
-          if (videoEl) {
-            videoEl.src = video;
-            videoEl.load();
-          }
-        }
-        if (icon) {
-          var iconEl = document.getElementById('appIcon');
-          if (iconEl) iconEl.src = icon;
-        }
-        if (title) {
-          var titleEl = document.getElementById('appTitle');
-          if (titleEl) titleEl.textContent = title;
-        }
-        if (subtitle) {
-          var subtitleEl = document.getElementById('appSubtitle');
-          if (subtitleEl) subtitleEl.textContent = subtitle;
-        }
-        if (install) {
-          var installEl = document.getElementById('installBtn');
-          if (installEl) installEl.href = install;
-        }
-        if (btn) {
-          var btnTextEl = document.getElementById('installBtnText');
-          if (btnTextEl) btnTextEl.textContent = btn;
-        }
-        if (redeem) {
-          var redeemEl = document.getElementById('redeemBtn');
-          if (redeemEl) redeemEl.href = redeem;
-        }
-      } catch (err) {
-        console.error('Query parameter parsing failed:', err);
+      if (videoUrl) {
+        const video = document.getElementById('offerVideo');
+        const source = document.getElementById('videoSource');
+        source.src = videoUrl;
+        video.load();
       }
+      if (iconUrl) document.getElementById('appIcon').src = iconUrl;
+      if (title) document.getElementById('appTitle').textContent = title;
+      if (subtitle) document.getElementById('appSubtitle').textContent = subtitle;
+      if (installUrl) document.getElementById('installBtn').href = installUrl;
+      if (btnText) document.getElementById('installBtnText').textContent = btnText;
+      if (redeemUrl) document.getElementById('redeemBtn').href = redeemUrl;
     })();
   </script>
 </body>
 </html>
-```
